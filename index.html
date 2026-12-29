@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="gu">
 <head>
@@ -6,50 +5,48 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Gujarat Ride Go</title>
 <style>
-body{margin:0;font-family:Arial;background:#f2f4f7;color:#222}
-header{background:#102b50;color:white;text-align:center;padding:25px}
-header h1{color:#ffc107;margin:5px}
-main{padding:18px;max-width:500px;margin:auto}
-.card{background:white;padding:20px;border-radius:15px;margin:15px 0}
-input,select{width:100%;padding:13px;margin:9px 0;box-sizing:border-box;border:1px solid #ccc;border-radius:8px;font-size:16px}
-button{background:#ffb900;color:#142b49;border:0;padding:15px;width:100%;border-radius:9px;font-size:17px;font-weight:bold}
-h2{color:#102b50}
+body{margin:0;font-family:Arial;background:#f5f1e8;color:#222}
+header{background:#172b3a;color:white;text-align:center;padding:25px}
+header h1{color:#e9b85b}
+.box{background:white;margin:18px;padding:20px;border-radius:14px}
+input,select,button{width:100%;padding:14px;margin:9px 0;box-sizing:border-box;border-radius:8px;border:1px solid #ccc;font-size:16px}
+button{background:#172b3a;color:white;border:0;font-weight:bold}
 </style>
 </head>
 <body>
 <header>
 <h1>GUJARAT RIDE GO</h1>
-<p>Your Journey, Our Responsibility</p>
+<p>તમારી સફર, અમારી જવાબદારી</p>
 </header>
-<main>
-<div class="card">
+<div class="box">
 <h2>Book Your Ride 🚕</h2>
-<form id="booking">
-<input id="name" placeholder="Your Name" required>
-<input id="phone" type="tel" placeholder="Mobile Number" required>
-<input id="pickup" placeholder="Pickup Location" required>
-<input id="drop" placeholder="Drop Location" required>
+<input id="from" placeholder="ક્યાંથી જવું છે?">
+<input id="to" placeholder="ક્યાં જવું છે?">
+<input id="phone" placeholder="મોબાઇલ નંબર" type="tel">
 <select id="car">
-<option>Hatchback</option>
-<option>Sedan</option>
-<option>SUV</option>
+<option>Swift Dzire</option>
+<option>Ertiga</option>
 <option>Innova</option>
+<option>Other Car</option>
 </select>
 <select id="payment">
 <option>Cash Payment</option>
 <option>Online Payment</option>
 </select>
-<button type="submit">BOOK MY RIDE</button>
-</form>
+<button onclick="book()">BOOK RIDE</button>
 <p id="result"></p>
 </div>
-</main>
 <script>
-document.getElementById("booking").onsubmit=function(e){
-e.preventDefault();
-document.getElementById("result").innerText=
-"Thank you! Your booking details are ready. Driver confirmation will be available after connecting the booking service.";
-};
+function book(){
+let from=document.getElementById('from').value;
+let to=document.getElementById('to').value;
+let phone=document.getElementById('phone').value;
+if(!from||!to||!phone){
+document.getElementById('result').innerText="બધી માહિતી ભરો.";
+return;
+}
+document.getElementById('result').innerText="તમારી Ride Request તૈયાર છે. Driver confirmation માટે આગળનું સેટઅપ જરૂરી છે.";
+}
 </script>
 </body>
 </html>
