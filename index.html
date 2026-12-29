@@ -1,3 +1,50 @@
-🚕
-GUJARAT RIDE GO
-Your Journey, Our Responsibility
+<!DOCTYPE html>
+<html lang="gu">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gujarat Ride Go</title>
+<style>
+body{margin:0;font-family:Arial;background:#f2f5f9;text-align:center}
+header{background:#123d63;color:white;padding:25px}
+h1{margin:5px;color:#ffcc33}
+.card{background:white;margin:20px;padding:20px;border-radius:15px}
+input,select,button{width:90%;padding:13px;margin:9px;border-radius:8px;border:1px solid #ccc}
+button{background:#123d63;color:white;font-weight:bold}
+</style>
+</head>
+<body>
+<header>
+<h1>🚕 GUJARAT RIDE GO</h1>
+<p>Your Journey, Our Responsibility</p>
+</header>
+<div class="card">
+<h2>Customer Login</h2>
+<input id="name" placeholder="તમારું નામ">
+<input id="phone" placeholder="મોબાઇલ નંબર" type="tel">
+<button onclick="login()">Login</button>
+</div>
+<div class="card">
+<h2>Book Your Ride</h2>
+<input placeholder="Pickup Location">
+<input placeholder="Drop Location">
+<select id="payment">
+<option>Cash</option>
+<option>Online Payment</option>
+</select>
+<button onclick="book()">Book Ride</button>
+<p id="result"></p>
+</div>
+<script>
+function login(){
+let n=document.getElementById('name').value;
+if(!n){alert('નામ લખો');return;}
+alert('Welcome '+n+' to Gujarat Ride Go!');
+}
+function book(){
+document.getElementById('result').innerText=
+'તમારી Ride Booking Request તૈયાર છે. Driver confirmation જરૂરી છે.';
+}
+</script>
+</body>
+</html>
